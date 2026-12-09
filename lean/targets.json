@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-123354-EE6D-PrizmicCubicOrder40",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal C$ be the class of finite simple connected cubic graphs on 40 vertices. For $G\\in\\mathcal C$, let\n$$\nW(G)=\\sum_{\\{u,v\\}\\in\\binom{V(G)}{2}} d_G(u,v),\n\\qquad\nD_{\\min}=\\min_{H\\in\\mathcal C}\\operatorname{diam}(H).\n$$\nHere $d_G(u,v)$ is the shortest-path distance. Does there exist $G_*\\in\\mathcal C$ such that $W(G_*)\\le W(H)$ for every $H\\in\\mathcal C$ and $\\operatorname{diam}(G_*)\\le D_{\\min}+1$?",
+          "title": "Prizmic’s Question 7.1 for cubic graphs on 40 vertices",
+          "value": "The question asks whether minimizing the sum of all pairwise distances is compatible with keeping the diameter at most one above the smallest diameter attainable in this graph class."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal C$ 为所有有 40 个顶点的有限简单连通三正则图组成的类。对 $G\\in\\mathcal C$，记\n$$\nW(G)=\\sum_{\\{u,v\\}\\in\\binom{V(G)}{2}} d_G(u,v),\n\\qquad\nD_{\\min}=\\min_{H\\in\\mathcal C}\\operatorname{diam}(H).\n$$\n其中 $d_G(u,v)$ 是最短路距离。是否存在 $G_*\\in\\mathcal C$，使得对每个 $H\\in\\mathcal C$ 都有 $W(G_*)\\le W(H)$，且 $\\operatorname{diam}(G_*)\\le D_{\\min}+1$？",
+          "title": "Prizmic 问题 7.1 的 40 顶点三正则图情形",
+          "value": "本题在固定的正则图类中比较两个图不变量，考察能否在最小化所有顶点对距离之和的同时，使最大顶点对距离至多比可达到的最小值大 1。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mark Vladimir Prizmic"
+        ],
+        "locator": "§7, p. 9, Question 7.1, specialized to degree 3 and order 40.",
+        "path": "README.md",
+        "prior_credit": "Prizmic posed the one-unit relaxation of the minimum-diameter conjecture. Buset’s order bound excludes diameter 4 at cubic order 40. The TrureTuring dossier records an affirmative Lean result conditional on that exclusion.",
+        "revision": "b425310832ba9245528c20ba5a1470db43581a83",
+        "sha256": "12d760d14170508ad35f9930203ad9192092e5ecbd1be5b50b519d7e0efa83dc"
+      },
+      "state": "preparing",
+      "target_digest": "8d547218c316ae107d05e31c7a589b8f15d278f2cb8cc35f3af88627113b7267"
+    }
+  }
 }
