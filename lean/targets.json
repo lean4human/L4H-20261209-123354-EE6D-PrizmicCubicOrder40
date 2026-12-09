@@ -24,6 +24,30 @@
           "value": "本题在固定的正则图类中比较两个图不变量，考察能否在最小化所有顶点对距离之和的同时，使最大顶点对距离至多比可达到的最小值大 1。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict vertex-label comparison excludes diagonal terms and selects one orientation per pair. Weak comparisons permit ties in each minimum and allow the two witnesses to coincide. The final inequality permits diameter D_min + 1 and also permits a Wiener minimizer of diameter D_min.",
+        "correspondence": {
+          "conclusion": "There exists a class member G whose Wiener index is at most that of every class member and whose diameter is at most H.diam + 1, where H attains the minimum diameter over the same class.",
+          "correspondence": "Relabelling a source graph on Fin 40 preserves connectivity, degrees, shortest-path distances and diameter. The order u < v chooses one representative of each unordered pair. The universal weak Wiener comparison makes G attain the Wiener minimum, and the universal weak diameter comparison makes H attain D_min. The final inequality applies the one-unit allowance to that same G.",
+          "definitions": "SimpleGraph represents an undirected simple graph on Fin 40. The class predicate requires connectedness and degree 3 at every vertex. The Wiener index sums shortest-path distances over distinct unordered vertex pairs. The diameter of the diameter-minimal witness represents the least feasible diameter D_min.",
+          "hypotheses": "The same class predicate applies to the existential witnesses G and H and to each universally compared graph K. Membership fixes degree 3, order 40 and connectedness, with simplicity and undirectedness supplied by SimpleGraph.",
+          "reviewer": "site-review-8xPLPJYewp4qUzc07KiZSIAlaNL0scuQsYswaIF0Xp8",
+          "scope": "The frozen proposition is the affirmative direction of Prizmic’s Question 7.1 at degree 3 and order 40. Both extrema range over the entire connected cubic class at that order, including every girth and every feasible diameter.",
+          "source_statement": "In arXiv:2612.04745v1, p. 9, §7, Question 7.1, Mark Vladimir Prizmic asks “Is the minimum Wiener index of r-regular graphs on n vertices always attained at diameter at most one more than the minimum possible diameter?” The registered degree-3, order-40 specialization is reproduced below.\n\nLet $\\mathcal C$ be the class of finite simple connected cubic graphs on 40 vertices. For $G\\in\\mathcal C$, let\n$$\nW(G)=\\sum_{\\{u,v\\}\\in\\binom{V(G)}{2}} d_G(u,v),\n\\qquad\nD_{\\min}=\\min_{H\\in\\mathcal C}\\operatorname{diam}(H).\n$$\nHere $d_G(u,v)$ is the shortest-path distance. Does there exist $G_*\\in\\mathcal C$ such that $W(G_*)\\le W(H)$ for every $H\\in\\mathcal C$ and $\\operatorname{diam}(G_*)\\le D_{\\min}+1$?"
+        },
+        "dependencies": "The frozen Lean statement uses Mathlib’s SimpleGraph.Diam and SimpleGraph.Finite, together with finite sums for the Wiener index. The paper’s §§1–2 provide the definitions and conventions. Buset’s diameter-four order bound is cited for the conditional proof route recorded by TrureTuring.",
+        "domains": "Both witnesses and all comparison graphs have type SimpleGraph (Fin 40). The common class predicate enforces connected cubic membership. Distances, their sum and diameters are compared as natural numbers.",
+        "evidence": {
+          "audit_sha256": "18953b6dd6df237cadce55bfad095181d52cd40dafd7d9354e83cca6de0a82f0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "949e1475c83569e9ec77736901e4cb482e7313ab2c3af2ac24f9a443f7a25c24"
+        },
+        "nonvacuity": "The prism of two disjoint 20-cycles joined at corresponding vertices is a connected cubic graph on forty vertices. The nonempty sets of attainable natural Wiener indices and diameters each have a least element. Question 7.1 asks whether a witness attaining the first minimum meets the bound set by the second.",
+        "preparer": "site-publication-b425310832ba9245528c20ba5a1470db43581a83",
+        "reviewer": "site-review-8xPLPJYewp4qUzc07KiZSIAlaNL0scuQsYswaIF0Xp8",
+        "source_sha256": "12d760d14170508ad35f9930203ad9192092e5ecbd1be5b50b519d7e0efa83dc",
+        "target_digest": "8d547218c316ae107d05e31c7a589b8f15d278f2cb8cc35f3af88627113b7267"
+      },
       "source": {
         "authors": [
           "Mark Vladimir Prizmic"
@@ -34,7 +58,7 @@
         "revision": "b425310832ba9245528c20ba5a1470db43581a83",
         "sha256": "12d760d14170508ad35f9930203ad9192092e5ecbd1be5b50b519d7e0efa83dc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8d547218c316ae107d05e31c7a589b8f15d278f2cb8cc35f3af88627113b7267"
     }
   }

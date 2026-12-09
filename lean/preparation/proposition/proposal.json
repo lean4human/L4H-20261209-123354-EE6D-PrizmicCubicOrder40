@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graphs are undirected, finite, simple, and connected, with exactly 40 vertices and degree 3 at every vertex.",
+      "id": "graph-class",
+      "lean_fragment": "def prizmicOrder40InClass (G : SimpleGraph (Fin 40)) : Prop := by\n  classical\n  exact G.Connected ∧ ∀ v, G.degree v = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "W(G)=\\sum_{\\{u,v\\}\\in\\binom{V(G)}{2}} d_G(u,v),",
+      "id": "wiener-index",
+      "lean_fragment": "noncomputable def prizmicOrder40WienerIndex (G : SimpleGraph (Fin 40)) : ℕ :=\n  ∑ u : Fin 40, ∑ v ∈ Finset.univ.filter (fun v => u < v), G.dist u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist $G_*\\in\\mathcal C$ such that $W(G_*)\\le W(H)$ for every $H\\in\\mathcal C$",
+      "id": "wiener-minimum",
+      "lean_fragment": "(∀ K : SimpleGraph (Fin 40), prizmicOrder40InClass K →\n      prizmicOrder40WienerIndex G ≤ prizmicOrder40WienerIndex K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{\\min}=\\min_{H\\in\\mathcal C}\\operatorname{diam}(H).",
+      "id": "minimum-diameter",
+      "lean_fragment": "(∀ K : SimpleGraph (Fin 40), prizmicOrder40InClass K → H.diam ≤ K.diam)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $\\operatorname{diam}(G_*)\\le D_{\\min}+1$?",
+      "id": "one-unit-relaxation",
+      "lean_fragment": "G.diam ≤ H.diam + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b425310832ba9245528c20ba5a1470db43581a83",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement formalizes the affirmative direction of Question 7.1 at degree 3 and order 40. It expresses the class-wide Wiener and diameter minima with separate attaining witnesses and asks whether the Wiener-minimal witness can have diameter at most one above the least feasible diameter.",
+      "credit": "Mark Vladimir Prizmic posed Question 7.1 in §7 of arXiv:2612.04745v1 as a one-unit relaxation of the minimum-diameter conjecture of Knor, Škrekovski and Tepeh. D. Buset supplied the cited 38-vertex upper bound for cubic graphs of diameter four. The TrureTuring dossier records an affirmative Lean result conditional on excluding diameter four at cubic order 40.",
+      "motivation": "Prizmic’s 36-vertex cubic example shows that a graph of minimum feasible diameter need not attain the minimum Wiener index. Question 7.1 asks whether allowing one extra unit of diameter suffices. This instance fixes degree 3 and order 40.",
+      "statement": "Let $\\mathcal C$ be the class of finite simple connected cubic graphs on 40 vertices. For $G\\in\\mathcal C$, let\n$$\nW(G)=\\sum_{\\{u,v\\}\\in\\binom{V(G)}{2}} d_G(u,v),\n\\qquad\nD_{\\min}=\\min_{H\\in\\mathcal C}\\operatorname{diam}(H).\n$$\nHere $d_G(u,v)$ is the shortest-path distance. Does there exist $G_*\\in\\mathcal C$ such that $W(G_*)\\le W(H)$ for every $H\\in\\mathcal C$ and $\\operatorname{diam}(G_*)\\le D_{\\min}+1$?",
+      "title": "Prizmic’s Question 7.1 for cubic graphs on 40 vertices"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题形式化了问题 7.1 在度数为 3、顶点数为 40 时的肯定方向。命题用两个见证分别取得全类的 Wiener 指数最小值和直径最小值，并要求取得 Wiener 指数最小值的图的直径至多比最小可行直径大 1。",
+      "credit": "Mark Vladimir Prizmic 在 arXiv:2612.04745v1 第 7 节提出问题 7.1，将 Knor、Škrekovski 和 Tepeh 的最小直径猜想放宽一个单位。所引直径为 4 的三正则图至多有 38 个顶点，这一上界来自 D. Buset。TrureTuring 档案记录的肯定方向 Lean 结果以排除 40 顶点三正则图的直径 4 为前提。",
+      "motivation": "Prizmic 的 36 顶点三正则图反例表明，达到最小可行直径的图可能无法达到最小 Wiener 指数。问题 7.1 追问直径放宽一个单位后能否达到全类的最小 Wiener 指数。本题固定度数为 3、顶点数为 40。",
+      "statement": "设 $\\mathcal C$ 为所有有 40 个顶点的有限简单连通三正则图组成的类。对 $G\\in\\mathcal C$，记\n$$\nW(G)=\\sum_{\\{u,v\\}\\in\\binom{V(G)}{2}} d_G(u,v),\n\\qquad\nD_{\\min}=\\min_{H\\in\\mathcal C}\\operatorname{diam}(H).\n$$\n其中 $d_G(u,v)$ 是最短路距离。是否存在 $G_*\\in\\mathcal C$，使得对每个 $H\\in\\mathcal C$ 都有 $W(G_*)\\le W(H)$，且 $\\operatorname{diam}(G_*)\\le D_{\\min}+1$？",
+      "title": "Prizmic 问题 7.1 的 40 顶点三正则图情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-123354-EE6D-PrizmicCubicOrder40",
+  "review_scope": {
+    "boundary_cases": "The strict vertex-label comparison excludes diagonal terms and selects one orientation per pair. Weak comparisons permit ties in each minimum and allow the two witnesses to coincide. The final inequality permits diameter D_min + 1 and also permits a Wiener minimizer of diameter D_min.",
+    "correspondence": {
+      "conclusion": "There exists a class member G whose Wiener index is at most that of every class member and whose diameter is at most H.diam + 1, where H attains the minimum diameter over the same class.",
+      "correspondence": "Relabelling a source graph on Fin 40 preserves connectivity, degrees, shortest-path distances and diameter. The order u < v chooses one representative of each unordered pair. The universal weak Wiener comparison makes G attain the Wiener minimum, and the universal weak diameter comparison makes H attain D_min. The final inequality applies the one-unit allowance to that same G.",
+      "definitions": "SimpleGraph represents an undirected simple graph on Fin 40. The class predicate requires connectedness and degree 3 at every vertex. The Wiener index sums shortest-path distances over distinct unordered vertex pairs. The diameter of the diameter-minimal witness represents the least feasible diameter D_min.",
+      "hypotheses": "The same class predicate applies to the existential witnesses G and H and to each universally compared graph K. Membership fixes degree 3, order 40 and connectedness, with simplicity and undirectedness supplied by SimpleGraph.",
+      "reviewer": "site-review-8xPLPJYewp4qUzc07KiZSIAlaNL0scuQsYswaIF0Xp8",
+      "scope": "The frozen proposition is the affirmative direction of Prizmic’s Question 7.1 at degree 3 and order 40. Both extrema range over the entire connected cubic class at that order, including every girth and every feasible diameter.",
+      "source_statement": "In arXiv:2612.04745v1, p. 9, §7, Question 7.1, Mark Vladimir Prizmic asks “Is the minimum Wiener index of r-regular graphs on n vertices always attained at diameter at most one more than the minimum possible diameter?” The registered degree-3, order-40 specialization is reproduced below.\n\nLet $\\mathcal C$ be the class of finite simple connected cubic graphs on 40 vertices. For $G\\in\\mathcal C$, let\n$$\nW(G)=\\sum_{\\{u,v\\}\\in\\binom{V(G)}{2}} d_G(u,v),\n\\qquad\nD_{\\min}=\\min_{H\\in\\mathcal C}\\operatorname{diam}(H).\n$$\nHere $d_G(u,v)$ is the shortest-path distance. Does there exist $G_*\\in\\mathcal C$ such that $W(G_*)\\le W(H)$ for every $H\\in\\mathcal C$ and $\\operatorname{diam}(G_*)\\le D_{\\min}+1$?"
+    },
+    "dependencies": "The frozen Lean statement uses Mathlib’s SimpleGraph.Diam and SimpleGraph.Finite, together with finite sums for the Wiener index. The paper’s §§1–2 provide the definitions and conventions. Buset’s diameter-four order bound is cited for the conditional proof route recorded by TrureTuring.",
+    "domains": "Both witnesses and all comparison graphs have type SimpleGraph (Fin 40). The common class predicate enforces connected cubic membership. Distances, their sum and diameters are compared as natural numbers.",
+    "nonvacuity": "The prism of two disjoint 20-cycles joined at corresponding vertices is a connected cubic graph on forty vertices. The nonempty sets of attainable natural Wiener indices and diameters each have a least element. Question 7.1 asks whether a witness attaining the first minimum meets the bound set by the second.",
+    "preparer": "site-publication-b425310832ba9245528c20ba5a1470db43581a83",
+    "reviewer": "site-review-8xPLPJYewp4qUzc07KiZSIAlaNL0scuQsYswaIF0Xp8",
+    "source_sha256": "12d760d14170508ad35f9930203ad9192092e5ecbd1be5b50b519d7e0efa83dc",
+    "target_digest": "8d547218c316ae107d05e31c7a589b8f15d278f2cb8cc35f3af88627113b7267"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark Vladimir Prizmic"
+    ],
+    "locator": "§7, p. 9, Question 7.1, specialized to degree 3 and order 40.",
+    "path": "README.md",
+    "prior_credit": "Prizmic posed the one-unit relaxation of the minimum-diameter conjecture. Buset’s order bound excludes diameter 4 at cubic order 40. The TrureTuring dossier records an affirmative Lean result conditional on that exclusion.",
+    "revision": "b425310832ba9245528c20ba5a1470db43581a83",
+    "sha256": "12d760d14170508ad35f9930203ad9192092e5ecbd1be5b50b519d7e0efa83dc"
+  },
+  "source_digest": "12d760d14170508ad35f9930203ad9192092e5ecbd1be5b50b519d7e0efa83dc",
+  "sources": {
+    "README.md": {
+      "sha256": "12d760d14170508ad35f9930203ad9192092e5ecbd1be5b50b519d7e0efa83dc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Diam\nimport Mathlib.Combinatorics.SimpleGraph.Finite\n\nopen scoped BigOperators\n\n/-- The connected simple cubic graphs on forty labelled vertices. -/\ndef prizmicOrder40InClass (G : SimpleGraph (Fin 40)) : Prop := by\n  classical\n  exact G.Connected ∧ ∀ v, G.degree v = 3\n\n/-- Sum the shortest-path distances over unordered pairs of distinct vertices. -/\nnoncomputable def prizmicOrder40WienerIndex (G : SimpleGraph (Fin 40)) : ℕ :=\n  ∑ u : Fin 40, ∑ v ∈ Finset.univ.filter (fun v => u < v), G.dist u v\n\n/-- Prizmic's Question 7.1 for degree three and order forty. -/\ndef wishpool_target_prop : Prop :=\n  ∃ G H : SimpleGraph (Fin 40),\n    prizmicOrder40InClass G ∧ prizmicOrder40InClass H ∧\n    (∀ K : SimpleGraph (Fin 40), prizmicOrder40InClass K →\n      prizmicOrder40WienerIndex G ≤ prizmicOrder40WienerIndex K) ∧\n    (∀ K : SimpleGraph (Fin 40), prizmicOrder40InClass K → H.diam ≤ K.diam) ∧\n    G.diam ≤ H.diam + 1\n",
+    "state": "preparing",
+    "target_digest": "8d547218c316ae107d05e31c7a589b8f15d278f2cb8cc35f3af88627113b7267"
+  },
+  "target_id": "proposition"
+}

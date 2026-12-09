@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectivity excludes disconnected graphs, and degree equality excludes graphs whose maximum degree is three but whose degrees vary.",
+      "clause": "graph-class",
+      "conclusion": "Labelling any graph in the source class by Fin 40 preserves degree, connectivity, distance and diameter.",
+      "definitions": "SimpleGraph gives an undirected loopless simple graph, and Fin 40 is a vertex set with exactly forty elements.",
+      "dependencies": "The class predicate uses Mathlib SimpleGraph, Connected and degree on the finite vertex type Fin 40.",
+      "hypotheses": "The class predicate jointly requires connectivity and degree three at every vertex. The target applies it to both witnesses and all comparison graphs.",
+      "nonvacuity": "A prism formed from two disjoint 20-cycles by joining corresponding vertices is a connected cubic graph on forty vertices.",
+      "quantifiers": "The degree equation applies to every vertex of each graph admitted to the class.",
+      "scope_and_credit": "The graph conventions are from Prizmic §2. Degree three and order forty specify only the registered instance of Question 7.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict comparison removes diagonal terms. Symmetry of graph distance makes the selected orientation immaterial.",
+      "clause": "wiener-index",
+      "conclusion": "The strict label order selects exactly one orientation of each unordered two-element vertex set, so the sum equals W(G).",
+      "definitions": "The summand G.dist u v is the natural shortest-path distance on connected graphs, matching the Wiener index in §1.",
+      "dependencies": "Mathlib supplies SimpleGraph.dist and the finite index sets used by the nested natural-number sums.",
+      "hypotheses": "The definition is total on the labelled graph type, and every graph whose Wiener index is compared in the target is connected.",
+      "nonvacuity": "Every admitted graph has forty vertices and 780 unordered distinct pairs with finite distances.",
+      "quantifiers": "The outer sum visits every vertex u, and the inner sum visits all vertices v with u < v.",
+      "scope_and_credit": "Prizmic §1 defines Wiener index by unordered pairs. The Fin 40 order supplies a counting convention for the formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality admits ties between minimizers and includes the reflexive comparison K = G.",
+      "clause": "wiener-minimum",
+      "conclusion": "The comparison makes G attain the class minimum of the Wiener index, and this same G must satisfy the diameter bound.",
+      "definitions": "Global minimization is expressed by weak natural-number comparison of the two Wiener indices.",
+      "dependencies": "This conjunct uses the class predicate and the pairwise-distance sum. The diameter bound is required in a separate conjunct.",
+      "hypotheses": "The existential witness G and each graph tested by the implication are subject to the same connected cubic class predicate.",
+      "nonvacuity": "The class has explicit connected cubic members. Its nonempty set of natural Wiener indices therefore contains an attained least value.",
+      "quantifiers": "The target chooses a single graph G before universally quantifying over each competing graph K in the same class.",
+      "scope_and_credit": "Prizmic asks for attainment of the least Wiener index. The order-forty instance leaves the exact optimal value unspecified.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Several graphs can attain the same minimum diameter. The diameter witness and the Wiener witness may coincide.",
+      "clause": "minimum-diameter",
+      "conclusion": "The diameter of H is an attained lower bound for all feasible diameters, which fixes the value used as D_min.",
+      "definitions": "The natural Mathlib graph diameter of H realizes the least diameter of the class by membership and universal lower comparison.",
+      "dependencies": "This comparison uses Mathlib SimpleGraph.diam and class membership. A numerical diameter value is unnecessary for stating the question.",
+      "hypotheses": "H and each K in the comparison belong to the same connected cubic order-forty class as the Wiener witness G.",
+      "nonvacuity": "The prism shows that the class is nonempty, and its attainable natural diameters have a least element realized by some class member.",
+      "quantifiers": "An existential graph H is chosen before comparison with all admissible graphs K for the diameter minimum.",
+      "scope_and_credit": "Prizmic Question 7.1 compares with the actual feasible minimum. His §7 discussion gives five for the relevant cubic orders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound allows equality at D_min + 1 and any minimizer that also attains D_min. Girth is unrestricted.",
+      "clause": "one-unit-relaxation",
+      "conclusion": "The positive target asks for one global Wiener minimizer whose diameter lies at most one above the feasible minimum.",
+      "definitions": "The natural graph diameter is compared with one plus the least feasible diameter in the same graph class.",
+      "dependencies": "The bound uses the two global comparisons and natural addition. The frozen proposition carries no diameter-four exclusion premise.",
+      "hypotheses": "Both graphs are connected cubic graphs of order forty, and the preceding conjuncts make G Wiener-minimal and H diameter-minimal.",
+      "nonvacuity": "The prism supplies a member of the class, whose natural diameters have an attained minimum. The same Wiener-minimal witness must meet the bound.",
+      "quantifiers": "The bound applies to the existential Wiener minimizer G, with D_min determined by the existential diameter witness H and its comparison.",
+      "scope_and_credit": "Prizmic posed Question 7.1 in §7. Buset supplies the cited order bound used by the later conditional TrureTuring argument.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "949e1475c83569e9ec77736901e4cb482e7313ab2c3af2ac24f9a443f7a25c24",
+  "repository": "lean4human/L4H-20261209-123354-EE6D-PrizmicCubicOrder40",
+  "reviewer_operation": "site-review-8xPLPJYewp4qUzc07KiZSIAlaNL0scuQsYswaIF0Xp8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Prizmic’s arXiv:2612.04745v1 §7 Question 7.1 is registered at degree three and order forty. Section 2 sets the finite simple connected graph convention, which the class predicate and Fin 40 realize up to relabelling. The §1 unordered-pair distance sum is represented by one ordered representative per pair. The two existential graph witnesses and the universal weak comparisons express attainment of the Wiener and diameter minima over the whole class. The final inequality applies the one-unit allowance to the Wiener-minimal witness, preserving the positive proposition of the question at those fixed parameters. The original proposition includes every girth and every feasible diameter at this order.",
+  "source_digest": "12d760d14170508ad35f9930203ad9192092e5ecbd1be5b50b519d7e0efa83dc",
+  "target_id": "proposition"
+}
